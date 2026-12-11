@@ -1,0 +1,49 @@
+pizza agent NATIVE confirm
+---
+tags:
+  - pizza agent NATIVE confirm
+consumes:
+  - application/json
+produces:
+  - application/json
+parameters:
+  - in: header
+    name: x-api-key
+    required: true
+    type: string
+    description: API key used to authenticate the user
+    example: test-key-user-8
+requestBody:
+  required: true
+  content:
+    application/json:
+      schema:
+        type: object
+        required:
+          - thread_id
+          - tool_call_id
+          - decision
+        properties:
+          thread_id:
+            type: string
+            example: "conversation-100"
+          tool_call_id:
+            type: string
+            example: "call-456"
+          decision:
+            type: string
+            enum:
+              - approve
+              - reject
+            example: approve
+responses:
+  200:
+    description: Approval decision processed successfully.
+  400:
+    description: Invalid request or no pending approval.
+  401:
+    description: Invalid or missing API key.
+  403:
+    description: User does not have permission to access this conversation.
+  500:
+    description: Internal server error.

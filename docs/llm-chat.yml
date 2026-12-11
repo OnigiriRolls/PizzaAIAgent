@@ -1,0 +1,25 @@
+llm chat
+---
+tags:
+  - message
+consumes:
+  - "application/json"
+produces:
+  - "application/json"
+requestBody:
+ content:
+  application/json:
+    schema:
+        type: "object"
+        properties:
+          message:
+            type: "string"
+            description: message to llm
+            example: "How many r's are in the word 'strawberry'?"
+responses:
+  200:
+    description: success response
+  400:
+    description: failed validation
+  500:
+    description: failed request

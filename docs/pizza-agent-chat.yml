@@ -1,0 +1,49 @@
+pizza agent graph
+---
+tags:
+  - pizza agent
+consumes:
+  - application/json
+produces:
+  - application/json
+parameters:
+  - in: header
+    name: x-api-key
+    required: true
+    type: string
+    description: API key identifying the authenticated user.
+    example: test-key-user-8
+requestBody:
+  required: true
+  content:
+    application/json:
+      schema:
+        type: object
+        required:
+          - thread_id
+          - message
+        additionalProperties: false
+        properties:
+          thread_id:
+            type: string
+            example: conversation-100
+          message:
+            type: string
+            example: Add 1 and 2.
+          use_native_approval: 
+            type: boolean
+            default: False
+            example: False
+        
+
+responses:
+  200:
+    description: Successful response
+  400:
+    description: Invalid request
+  401:
+    description: Unauthorized
+  403:
+    description: Forbidden
+  500:
+    description: Internal server error

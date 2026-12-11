@@ -1,0 +1,39 @@
+agent chat
+---
+tags:
+  - agent
+consumes:
+  - application/json
+produces:
+  - application/json
+parameters:
+  - in: header
+    name: x-api-key
+    required: true
+    type: string
+    description: API key identifying the authenticated user.
+    example: test-key-user-8
+requestBody:
+  required: true
+  content:
+    application/json:
+      schema:
+        type: object
+        required:
+          - message
+        additionalProperties: false
+        properties:
+          message:
+            type: string
+            minLength: 1
+            description: Message sent to the IT asset assistant.
+            example: What assets are assigned to me?
+responses:
+  200:
+    description: Agent successfully processed the message.
+  400:
+    description: Invalid request body.
+  401:
+    description: Missing or invalid API key.
+  500:
+    description: Internal server error.

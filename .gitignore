@@ -1,0 +1,18 @@
+classes/*
+.gradle/
+bin/*
+build/*
+*.jar
+/.metadata/
+__pycache__
+.cache_dir
+*.log
+.project
+poetry.lock
+.metrics_dir/*.db
+*.venv
+*.venv-test
+*.env
+
+# SQLite databases
+data/*

@@ -1,0 +1,30 @@
+delete thread
+---
+tags:
+  - threads
+produces:
+  - application/json
+parameters:
+  - in: header
+    name: x-api-key
+    required: true
+    type: string
+    description: API key identifying the authenticated user.
+    example: test-key-user-8
+  - in: path
+    name: thread_id
+    required: true
+    type: string
+    description: ID of the conversation to delete.
+    example: conversation-100
+responses:
+  200:
+    description: Conversation successfully deleted.
+  401:
+    description: Unauthorized
+  403:
+    description: The conversation belongs to another user.
+  404:
+    description: Conversation not found.
+  500:
+    description: Internal server error

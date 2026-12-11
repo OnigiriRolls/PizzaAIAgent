@@ -1,0 +1,32 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+        __start__([<p>__start__</p>]):::first
+        prepare_message(prepare_message):::first
+        classify_request(classify_request):::first
+        call_menu_agent(call_menu_agent):::first
+        call_order_agent(call_order_agent):::first
+        call_order_agent_native(call_order_agent_native):::first
+        call_calculator_agent(call_calculator_agent):::first
+        handle_other(handle_other):::first
+        format_response(format_response):::first
+        __end__([<p>__end__</p>]):::last
+        __start__ --> prepare_message;
+        call_calculator_agent --> format_response;
+        call_menu_agent --> format_response;
+        call_order_agent --> format_response;
+        call_order_agent_native --> format_response;
+        classify_request -. &nbsp;sum&nbsp; .-> call_calculator_agent;
+        classify_request -. &nbsp;menu&nbsp; .-> call_menu_agent;
+        classify_request -. &nbsp;order&nbsp; .-> call_order_agent;
+        classify_request -. &nbsp;order_native&nbsp; .-> call_order_agent_native;
+        classify_request -. &nbsp;other&nbsp; .-> handle_other;
+        handle_other --> format_response;
+        prepare_message --> classify_request;
+        format_response --> __end__;
+        classDef default fill:#f2f0ff,line-height:1.2
+        classDef first fill-opacity:0
+        classDef last fill:#bfb6fc

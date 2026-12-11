@@ -1,0 +1,21 @@
+demo get
+---
+tags:
+  - demo
+consumes:
+  - "application/json"
+produces:
+  - "application/json"
+parameters:
+  - in: "query"
+    name: test_param_str
+    schema:
+      type: string
+    required: true
+    description: the input text
+    example: "test"
+responses:
+  200:
+    description: success response
+  500:
+    description: failed request

@@ -1,0 +1,50 @@
+pizza agent confirm
+---
+tags:
+  - pizza agent confirm
+consumes:
+  - application/json
+produces:
+  - application/json
+parameters:
+  - in: header
+    name: x-api-key
+    required: true
+    type: string
+    description: API key used to authenticate the user
+    example: test-key-user-8
+requestBody:
+  required: true
+  content:
+    application/json:
+      schema:
+        type: object
+        required:
+          - pending_id
+          - thread_id
+          - decision
+        properties:
+          pending_id:
+            type: string
+            example: "a1234567-b123-c123-d123-e123456789ab"
+          thread_id:
+            type: string
+            example: "conversation-100"
+          decision:
+            type: string
+            enum:
+              - approve
+              - reject
+            example: approve
+
+responses:
+  200:
+    description: Pending action processed successfully
+  400:
+    description: Invalid request, unknown pending action, or action already processed
+  401:
+    description: Missing or invalid API key
+  403:
+    description: The action belongs to another user or conversation
+  500:
+    description: Internal server error

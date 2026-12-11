@@ -1,0 +1,44 @@
+agent graph
+---
+tags:
+  - agent-graph
+consumes:
+  - application/json
+produces:
+  - application/json
+parameters:
+  - in: header
+    name: x-api-key
+    required: true
+    type: string
+    description: API key identifying the authenticated user.
+    example: test-key-user-8
+requestBody:
+  required: true
+  content:
+    application/json:
+      schema:
+        type: object
+        required:
+          - thread_id
+          - message
+        additionalProperties: false
+        properties:
+          thread_id:
+            type: string
+            example: conversation-100
+          message:
+            type: string
+            example: Show me my assets.
+
+responses:
+  200:
+    description: Message successfully processed.
+  400:
+    description: Invalid request body.
+  401:
+    description: Missing or invalid API key.
+  403:
+    description: The conversation belongs to another user.
+  500:
+    description: Internal server error.
